@@ -29,8 +29,11 @@ describe('web-clipper skill', () => {
     expect(source).toContain('--strategy browser --headed --profile');
     expect(source).toContain('--cdp-url');
     expect(source).toContain('--json');
+    expect(source).toContain('node dist/cli.js');
     expect(source).toContain('references/browser-access.md');
     expect(source).toMatch(/authorization|permission|consent/i);
+    expect(source).toMatch(/private network|loopback/i);
+    expect(source).toMatch(/frontmatter.*(?:cover|image)|(?:cover|image).*frontmatter/i);
     await expect(access(resolve(skillDirectory, 'references/browser-access.md'))).resolves.toBeUndefined();
   });
 

@@ -16,6 +16,8 @@ Convert a URL to clean Markdown through HTTP first, then escalate to a browser o
    npm install --global https://github.com/chillcharlie357/agent-web-clipper/releases/download/v0.1.0/agent-web-clipper-0.1.0.tgz
    ```
 
+   When working inside this source checkout after `npm run build`, use `node dist/cli.js` in place of `webclip`; do not install a second global copy merely for development.
+
 3. Run automatic acquisition:
 
    ```bash
@@ -46,6 +48,8 @@ webclip "<url>" --strategy browser --cdp-url "http://127.0.0.1:9222" --output "<
 
 Never access a browser profile, authenticated session, or non-loopback CDP endpoint without the user's authorization. Never print, copy, or inspect cookies or storage to make clipping work.
 
+Only clip a URL the user supplied or approved. If the destination or a redirect targets a loopback or private network address, confirm that internal access is intentional. The CLI permits intranet clipping by design; never use it to scan internal services.
+
 ## Handle edge cases
 
 - For an intentionally short page, retry with `--min-content-length 0`; do not lower the threshold only to accept a challenge or login page.
@@ -64,7 +68,7 @@ Never access a browser profile, authenticated session, or non-loopback CDP endpo
 
 Check the artifact, not only the exit code:
 
-- Confirm the title, source URL, main text, code blocks, tables, and important images.
+- Confirm the title, source URL, main text, code blocks, tables, and important images. A frontmatter `image` can represent the page cover; verify body images separately when the article contains them.
 - Confirm image links are real URLs rather than placeholders or one-pixel data images.
 - Confirm navigation, cookie banners, and challenge text are absent.
 - Keep the remote image URLs unless the user separately asks to download assets.
