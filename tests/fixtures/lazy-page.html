@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Lazy Browser Fixture</title>
+    <meta name="author" content="Web Clipper Test">
+  </head>
+  <body>
+    <div id="application">JavaScript is required.</div>
+    <script>
+      setTimeout(() => {
+        document.querySelector('#application').innerHTML = `
+          <nav>This navigation must not appear in the clip.</nav>
+          <article>
+            <h1>Lazy Browser Fixture</h1>
+            <p>
+              This browser-rendered fixture verifies that the production command launches a real
+              Chromium browser, visits a page, hydrates deferred images, serializes the resulting DOM,
+              and converts the primary article to durable Markdown without keeping surrounding chrome.
+            </p>
+            <h2>Rendered details</h2>
+            <p>The diagram below starts with only a lazy source attribute.</p>
+            <img data-lazy-src="/images/diagram.svg" alt="Lazy architecture">
+          </article>`;
+      }, 50);
+    </script>
+  </body>
+</html>

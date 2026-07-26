@@ -1,0 +1,63 @@
+{
+  "name": "agent-web-clipper",
+  "version": "0.1.0",
+  "description": "Agent-friendly web clipper with HTTP and real-browser fallback",
+  "type": "module",
+  "bin": {
+    "agent-web-clipper": "dist/cli.js",
+    "webclip": "dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "skills/web-clipper",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "scripts": {
+    "build": "tsup",
+    "lint": "eslint .",
+    "smoke": "node scripts/smoke.mjs",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit",
+    "verify": "npm run lint && npm run typecheck && npm test && npm run build && npm pack --dry-run"
+  },
+  "dependencies": {
+    "commander": "14.0.3",
+    "defuddle": "^0.19.2",
+    "linkedom": "^0.18.13",
+    "playwright-core": "^1.62.0",
+    "yaml": "^2.9.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.0.0",
+    "eslint": "^10.8.0",
+    "tsup": "^8.5.1",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.65.0",
+    "vitest": "^4.1.10"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/chillcharlie357/agent-web-clipper.git"
+  },
+  "bugs": {
+    "url": "https://github.com/chillcharlie357/agent-web-clipper/issues"
+  },
+  "homepage": "https://github.com/chillcharlie357/agent-web-clipper#readme",
+  "keywords": [
+    "agent",
+    "web-clipper",
+    "markdown",
+    "playwright",
+    "obsidian",
+    "defuddle"
+  ],
+  "overrides": {
+    "esbuild": "0.28.1"
+  }
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Web Clipper"
+  short_description: "Capture web pages as durable Markdown"
+  default_prompt: "Use $web-clipper to capture this URL as a durable Markdown file."
