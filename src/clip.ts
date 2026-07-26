@@ -1,4 +1,5 @@
 import { acquireHttp as defaultAcquireHttp } from './http.js';
+import { acquireBrowser as defaultAcquireBrowser } from './browser.js';
 import { extractHtml as defaultExtractHtml } from './extract.js';
 import { assessExtraction } from './quality.js';
 import type {
@@ -24,13 +25,9 @@ function messageOf(error: unknown): string {
   return error instanceof Error ? error.message : String(error);
 }
 
-async function unavailableBrowser(): Promise<never> {
-  throw new Error('Browser acquisition is not configured');
-}
-
 const defaults: ClipDependencies = {
   acquireHttp: defaultAcquireHttp,
-  acquireBrowser: unavailableBrowser,
+  acquireBrowser: defaultAcquireBrowser,
   extractHtml: defaultExtractHtml,
 };
 

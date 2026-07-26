@@ -1,4 +1,4 @@
-import { createServer, type Server } from 'node:http';
+import { createServer, type RequestListener, type Server } from 'node:http';
 import type { AddressInfo } from 'node:net';
 
 import { afterEach, describe, expect, it } from 'vitest';
@@ -8,7 +8,7 @@ import { AcquisitionError, acquireHttp } from '../src/http.js';
 const servers: Server[] = [];
 
 async function serve(
-  handler: Parameters<typeof createServer>[0],
+  handler: RequestListener,
 ): Promise<{ baseUrl: string; close: () => Promise<void> }> {
   const server = createServer(handler);
   servers.push(server);
