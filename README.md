@@ -96,7 +96,7 @@ The browser path scrolls incrementally, promotes common `data-src` and `data-src
 --min-content-length <characters>
 --language <BCP-47-code>
 --headed
---browser chrome|chromium|msedge
+--browser chrome|msedge
 --profile <directory>
 --cdp-url <url>
 --wait-for <css-selector>
@@ -107,6 +107,10 @@ The browser path scrolls incrementally, promotes common `data-src` and `data-src
 ```
 
 Run `webclip --help` for the complete command reference.
+
+The `--browser` choices use installed Google Chrome or Microsoft Edge. To use a
+different Chromium build, start it with remote debugging on loopback and attach
+with `--cdp-url` as shown above.
 
 ## Install the agent skill
 
@@ -136,7 +140,7 @@ npm ci
 npm run verify
 ```
 
-`npm run verify` runs linting, strict type checking, 43 behavior/contract tests, the production bundle, and package-content validation. The design and implementation plan live under `docs/superpowers`.
+`npm run verify` runs linting, strict type checking, 44 behavior/contract tests, the production bundle, and package-content validation. The design and implementation plan live under `docs/superpowers`.
 
 ## License
 

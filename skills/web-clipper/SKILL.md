@@ -35,7 +35,7 @@ Read [references/browser-access.md](references/browser-access.md) before accessi
 Use a visible, dedicated persistent profile when the page needs login, consent, or a human challenge:
 
 ```bash
-webclip "<url>" --strategy browser --headed --profile "<dedicated-profile-directory>" --output "<path>.md"
+webclip "<url>" --strategy browser --headed --profile "<dedicated-profile-directory>" --wait-for "<authenticated-content-selector>" --timeout 120000 --output "<path>.md"
 ```
 
 Add `--wait-for "<css-selector>"` when meaningful content has a stable selector, or a small `--wait-ms` when the site renders after navigation. The browser scrolls incrementally and promotes common lazy-image attributes by default.
@@ -54,7 +54,7 @@ Only clip a URL the user supplied or approved. If the destination or a redirect 
 
 - For an intentionally short page, retry with `--min-content-length 0`; do not lower the threshold only to accept a challenge or login page.
 - For a page where scrolling changes content destructively, use `--no-scroll` and wait for a content selector.
-- For a specific installed browser, use `--browser chrome`, `--browser chromium`, or `--browser msedge`.
+- For a specific installed browser, use `--browser chrome` or `--browser msedge`. Attach to another authorized Chromium build with loopback `--cdp-url`.
 - For metadata inspection or downstream automation, emit structured output:
 
   ```bash

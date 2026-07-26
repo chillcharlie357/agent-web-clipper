@@ -132,6 +132,19 @@ describe('run', () => {
     expect(clip).not.toHaveBeenCalled();
   });
 
+  it('rejects the Playwright-managed chromium channel', async () => {
+    const { io, stderr } = captureIo();
+    const clip = vi.fn().mockResolvedValue(clipResult());
+
+    expect(await run([
+      'https://example.com/article',
+      '--browser', 'chromium',
+    ], io, { clip })).toBe(2);
+
+    expect(stderr.join('')).toContain('Allowed choices are chrome, msedge');
+    expect(clip).not.toHaveBeenCalled();
+  });
+
   it('returns a failure exit code and concise stderr on clipping errors', async () => {
     const { io, stdout, stderr } = captureIo();
 

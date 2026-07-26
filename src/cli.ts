@@ -57,7 +57,7 @@ interface ParsedOptions {
   userAgent?: string;
   language?: string;
   headed: boolean;
-  browser: 'chrome' | 'chromium' | 'msedge';
+  browser: 'chrome' | 'msedge';
   profile?: string;
   cdpUrl?: string;
   waitFor?: string;
@@ -85,8 +85,8 @@ function createProgram(io: CliIo): Command {
     .option('--user-agent <value>', 'override the browser user agent')
     .option('--language <code>', 'preferred BCP 47 language, for example zh-CN')
     .option('--headed', 'show the browser window for interactive challenges', false)
-    .addOption(new Option('--browser <channel>', 'installed Chromium channel')
-      .choices(['chrome', 'chromium', 'msedge'])
+    .addOption(new Option('--browser <channel>', 'installed Chrome or Edge channel')
+      .choices(['chrome', 'msedge'])
       .default('chrome'))
     .option('--profile <directory>', 'dedicated persistent browser profile directory')
     .option('--cdp-url <url>', 'attach to an already-running Chromium remote-debugging endpoint')

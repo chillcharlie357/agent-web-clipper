@@ -41,7 +41,7 @@ export interface BrowserAcquireOptions {
   userAgent?: string;
   language?: string;
   headless?: boolean;
-  browserChannel?: 'chrome' | 'chromium' | 'msedge';
+  browserChannel?: 'chrome' | 'msedge';
   profile?: string;
   cdpUrl?: string;
   waitFor?: string;

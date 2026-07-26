@@ -27,7 +27,9 @@ describe('web-clipper skill', () => {
 
     expect(source).toContain('webclip "<url>" --output "<path>.md"');
     expect(source).toContain('--strategy browser --headed --profile');
+    expect(source).toMatch(/--strategy browser --headed --profile[^\n]+--wait-for[^\n]+--timeout/);
     expect(source).toContain('--cdp-url');
+    expect(source).not.toContain('--browser chromium');
     expect(source).toContain('--json');
     expect(source).toContain('node dist/cli.js');
     expect(source).toContain('references/browser-access.md');

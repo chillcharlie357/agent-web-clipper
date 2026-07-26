@@ -64,7 +64,7 @@ function actionableBrowserError(error: unknown): Error {
   const message = error instanceof Error ? error.message : String(error);
   if (/executable.*(?:does not exist|not found)|failed to launch/i.test(message)) {
     return new Error(
-      `Chrome/Chromium could not be launched. Install Chrome, choose --browser msedge, `
+      `Chrome/Edge could not be launched. Install Chrome, choose --browser msedge, `
       + `or attach to a running browser with --cdp-url. Original error: ${message}`,
     );
   }
