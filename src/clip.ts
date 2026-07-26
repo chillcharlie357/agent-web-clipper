@@ -1,4 +1,4 @@
-import { acquireHttp as defaultAcquireHttp } from './http.js';
+import { AcquisitionError, acquireHttp as defaultAcquireHttp } from './http.js';
 import { acquireBrowser as defaultAcquireBrowser } from './browser.js';
 import { extractHtml as defaultExtractHtml } from './extract.js';
 import { assessExtraction } from './quality.js';
@@ -94,6 +94,7 @@ export async function clipUrl(
     warnings.push(`HTTP extraction was weak: ${reason}`);
     attempts.push(`HTTP extraction was weak: ${reason}`);
   } catch (error) {
+    if (error instanceof AcquisitionError && !error.retryableInBrowser) throw error;
     const warning = `HTTP acquisition failed: ${messageOf(error)}`;
     warnings.push(warning);
     attempts.push(warning);

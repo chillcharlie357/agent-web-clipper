@@ -1,4 +1,5 @@
-import { pathToFileURL } from 'node:url';
+import { realpathSync } from 'node:fs';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 
 import {
   Command,
@@ -168,7 +169,17 @@ export async function run(
   }
 }
 
-const directEntry = process.argv[1] ? pathToFileURL(process.argv[1]).href : '';
-if (import.meta.url === directEntry) {
+export function isDirectExecution(moduleUrl: string, executablePath: string | undefined): boolean {
+  if (!executablePath) return false;
+  try {
+    const modulePath = realpathSync(fileURLToPath(moduleUrl));
+    const entryPath = realpathSync(executablePath);
+    return modulePath === entryPath;
+  } catch {
+    return moduleUrl === pathToFileURL(executablePath).href;
+  }
+}
+
+if (isDirectExecution(import.meta.url, process.argv[1])) {
   process.exitCode = await run(process.argv.slice(2));
 }

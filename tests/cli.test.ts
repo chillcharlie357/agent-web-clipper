@@ -1,10 +1,11 @@
-import { mkdtemp, readFile } from 'node:fs/promises';
+import { mkdtemp, readFile, symlink, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { pathToFileURL } from 'node:url';
 
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-import { run, type CliIo } from '../src/cli.js';
+import { isDirectExecution, run, type CliIo } from '../src/cli.js';
 import type { ClipResult } from '../src/types.js';
 
 const temporaryDirectories: string[] = [];
@@ -56,6 +57,20 @@ afterEach(async () => {
 });
 
 describe('run', () => {
+  it('recognizes npm bin symlinks as direct execution', async () => {
+    const directory = await mkdtemp(join(tmpdir(), 'webclip-bin-'));
+    temporaryDirectories.push(directory);
+    const actual = join(directory, 'package', 'dist', 'cli.js');
+    const link = join(directory, 'bin', 'webclip');
+    const { mkdir } = await import('node:fs/promises');
+    await mkdir(join(directory, 'package', 'dist'), { recursive: true });
+    await mkdir(join(directory, 'bin'), { recursive: true });
+    await writeFile(actual, '#!/usr/bin/env node\n');
+    await symlink(actual, link);
+
+    expect(isDirectExecution(pathToFileURL(actual).href, link)).toBe(true);
+  });
+
   it('writes Markdown to clean stdout and passes clipping options', async () => {
     const { io, stdout, stderr } = captureIo();
     const clip = vi.fn().mockResolvedValue(clipResult());

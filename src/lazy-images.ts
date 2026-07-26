@@ -94,11 +94,18 @@ export async function hydrateLazyContent(
         document.body?.scrollHeight ?? 0,
         document.documentElement?.scrollHeight ?? 0,
       );
-      stablePasses = height === previousHeight ? stablePasses + 1 : 0;
+      const scrollTop = Math.max(
+        window.scrollY ?? 0,
+        document.documentElement?.scrollTop ?? 0,
+        document.body?.scrollTop ?? 0,
+      );
+      const viewportHeight = window.innerHeight || 800;
+      const atBottom = scrollTop + viewportHeight >= height - 1;
+      stablePasses = atBottom && height === previousHeight ? stablePasses + 1 : 0;
       previousHeight = height;
       if (stablePasses >= 3) break;
 
-      const distance = Math.max(Math.floor((window.innerHeight || 800) * 0.8), 400);
+      const distance = Math.max(Math.floor(viewportHeight * 0.8), 400);
       window.scrollBy(0, distance);
       scrolls += 1;
       await sleep(options.stepDelayMs);

@@ -2,6 +2,7 @@ import { describe, expect, it, vi } from 'vitest';
 
 import { clipUrl } from '../src/clip.js';
 import type { ClipError } from '../src/clip.js';
+import { AcquisitionError } from '../src/http.js';
 import type { AcquisitionResult, ExtractedDocument } from '../src/types.js';
 
 function acquired(strategy: 'http' | 'browser', html = '<article>normal</article>'): AcquisitionResult {
@@ -98,6 +99,22 @@ describe('clipUrl', () => {
 
     expect(result.acquisition.strategy).toBe('browser');
     expect(result.warnings).toEqual(['HTTP acquisition failed: HTTP 403']);
+  });
+
+  it('does not launch a browser for a non-retryable HTTP acquisition failure', async () => {
+    const acquireBrowser = vi.fn();
+    const failure = new AcquisitionError('HTTP 404 Not Found', {
+      retryableInBrowser: false,
+      statusCode: 404,
+    });
+
+    await expect(clipUrl('https://example.com/missing', { strategy: 'auto' }, {
+      acquireHttp: vi.fn().mockRejectedValue(failure),
+      acquireBrowser,
+      extractHtml: vi.fn(),
+    })).rejects.toBe(failure);
+
+    expect(acquireBrowser).not.toHaveBeenCalled();
   });
 
   it('reports both attempt failures when auto mode cannot clip', async () => {

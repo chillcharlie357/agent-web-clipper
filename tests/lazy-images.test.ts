@@ -51,4 +51,26 @@ describe('hydrateLazyContent', () => {
 
     expect(document.querySelector('img')?.getAttribute('src')).toBe('https://img.example/real.jpg');
   });
+
+  it('continues scrolling a static-height page until the configured bound', async () => {
+    const { document, window } = parseHTML('<html><body></body></html>');
+    let scrollY = 0;
+    Object.defineProperty(document.documentElement, 'scrollHeight', { value: 10_000 });
+    Object.assign(window, {
+      innerHeight: 1_000,
+      get scrollY() { return scrollY; },
+      scrollBy: (_x: number, y: number) => { scrollY += y; },
+      scrollTo: () => undefined,
+    });
+    Object.assign(globalThis, { document, window });
+
+    const result = await hydrateLazyContent({
+      scroll: true,
+      maxScrolls: 6,
+      stepDelayMs: 0,
+      imageTimeoutMs: 0,
+    });
+
+    expect(result.scrolls).toBe(6);
+  });
 });

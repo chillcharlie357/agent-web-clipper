@@ -6,7 +6,7 @@ The tool builds on [Defuddle](https://github.com/kepano/defuddle), the MIT-licen
 
 ## Install
 
-Node.js 20 or newer is required.
+Node.js 20.19 or newer is required.
 
 Install the pinned GitHub release:
 
@@ -136,7 +136,7 @@ npm ci
 npm run verify
 ```
 
-`npm run verify` runs linting, strict type checking, 40 behavior/contract tests, the production bundle, and package-content validation. The design and implementation plan live under `docs/superpowers`.
+`npm run verify` runs linting, strict type checking, 41 behavior/contract tests, the production bundle, and package-content validation. The design and implementation plan live under `docs/superpowers`.
 
 ## License
 

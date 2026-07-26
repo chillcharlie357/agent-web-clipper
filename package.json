@@ -14,7 +14,7 @@
     "LICENSE"
   ],
   "engines": {
-    "node": ">=20"
+    "node": ">=20.19.0"
   },
   "scripts": {
     "build": "tsup",
@@ -26,7 +26,7 @@
     "verify": "npm run lint && npm run typecheck && npm test && npm run build && npm pack --dry-run"
   },
   "dependencies": {
-    "commander": "^15.0.0",
+    "commander": "14.0.3",
     "defuddle": "^0.19.2",
     "linkedom": "^0.18.13",
     "playwright-core": "^1.62.0",
