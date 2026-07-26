@@ -19,6 +19,7 @@
   "scripts": {
     "build": "tsup",
     "lint": "eslint .",
+    "smoke": "node scripts/smoke.mjs",
     "test": "vitest run",
     "test:watch": "vitest",
     "typecheck": "tsc --noEmit",
