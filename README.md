@@ -136,7 +136,7 @@ npm ci
 npm run verify
 ```
 
-`npm run verify` runs linting, strict type checking, 41 behavior/contract tests, the production bundle, and package-content validation. The design and implementation plan live under `docs/superpowers`.
+`npm run verify` runs linting, strict type checking, 43 behavior/contract tests, the production bundle, and package-content validation. The design and implementation plan live under `docs/superpowers`.
 
 ## License
 
