@@ -17,7 +17,7 @@
     "node": ">=20"
   },
   "scripts": {
-    "build": "tsup src/cli.ts --format esm --platform node --target node20 --clean --sourcemap --banner.js '#!/usr/bin/env node'",
+    "build": "tsup",
     "lint": "eslint .",
     "test": "vitest run",
     "test:watch": "vitest",
