@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 
-import { ClipError, clipUrl } from '../src/clip.js';
+import { clipUrl } from '../src/clip.js';
+import type { ClipError } from '../src/clip.js';
 import type { AcquisitionResult, ExtractedDocument } from '../src/types.js';
 
 function acquired(strategy: 'http' | 'browser', html = '<article>normal</article>'): AcquisitionResult {
