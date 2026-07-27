@@ -11,6 +11,7 @@
     "dist",
     "skills/web-clipper",
     "README.md",
+    "README-CN.md",
     "LICENSE"
   ],
   "engines": {

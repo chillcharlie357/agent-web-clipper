@@ -1,5 +1,7 @@
 # Agent Web Clipper
 
+[English](README.md) | [简体中文](README-CN.md)
+
 Agent-friendly web-to-Markdown clipping with a fast HTTP path and automatic real-browser fallback.
 
 The tool builds on [Defuddle](https://github.com/kepano/defuddle), the MIT-licensed extraction engine created for the official [Obsidian Web Clipper](https://github.com/obsidianmd/obsidian-clipper). It adds acquisition behavior an agent needs outside a browser extension: anti-bot fallback, authenticated sessions, bounded scrolling, lazy-image hydration, deterministic files, JSON output, and a bundled Codex skill.
@@ -46,6 +48,12 @@ Print structured JSON:
 webclip "https://example.com/article" --json
 ```
 
+Force direct HTTP acquisition and never launch a browser:
+
+```bash
+webclip "https://example.com/article" --strategy http --output article.md
+```
+
 Automatic mode tries HTTP first and launches an installed Chrome browser only when the response fails, contains a challenge, or produces implausibly short content.
 
 | Strategy | Behavior | Best for |
@@ -75,6 +83,8 @@ webclip "https://example.com/private" \
   --cdp-url http://127.0.0.1:9222 \
   --output private.md
 ```
+
+See the [browser access reference](skills/web-clipper/references/browser-access.md) for platform-specific loopback remote-debugging commands and the authenticated-session workflow.
 
 Do not point `--profile` at an active primary browser profile. Use a dedicated directory. Do not expose a CDP endpoint beyond loopback.
 
@@ -120,7 +130,7 @@ with `--cdp-url` as shown above.
 
 ## Install the agent skill
 
-Download `web-clipper-skill-v0.1.0.zip` from the GitHub release and extract the `web-clipper` folder into the Codex skills directory. The skill teaches an agent when to stay on HTTP, when to use a headed profile, how to attach an authorized browser session, and how to validate the resulting Markdown.
+Download [`web-clipper-skill-v0.1.0.zip`](https://github.com/chillcharlie357/agent-web-clipper/releases/download/v0.1.0/web-clipper-skill-v0.1.0.zip) and extract its `web-clipper` folder to `$CODEX_HOME/skills/web-clipper` (default: `~/.codex/skills/web-clipper`). The skill becomes available on the next Codex turn. It teaches an agent when to stay on HTTP, when to use a headed profile, how to attach an authorized browser session, and how to validate the resulting Markdown.
 
 The skill is also included at `skills/web-clipper` in the source repository and npm tarball.
 
