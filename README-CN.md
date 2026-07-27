@@ -154,7 +154,7 @@ npm ci
 npm run verify
 ```
 
-`npm run verify` 会运行 lint、严格类型检查、44 项行为/契约测试、生产构建和安装包内容校验。设计与实现计划位于 `docs/superpowers`。
+`npm run verify` 会运行 lint、严格类型检查、行为与契约测试套件、生产构建和安装包内容校验。设计与实现计划位于 `docs/superpowers`。
 
 ## 许可证
 
