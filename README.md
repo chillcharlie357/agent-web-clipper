@@ -8,6 +8,12 @@ The tool builds on [Defuddle](https://github.com/kepano/defuddle), the MIT-licen
 
 Node.js 20.19 or newer is required.
 
+Run the pinned release directly with `npx`, without a global install:
+
+```bash
+npx --yes --package=https://github.com/chillcharlie357/agent-web-clipper/releases/download/v0.1.0/agent-web-clipper-0.1.0.tgz webclip "https://example.com/article" --output article.md
+```
+
 Install the pinned GitHub release:
 
 ```bash
