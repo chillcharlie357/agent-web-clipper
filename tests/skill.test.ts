@@ -39,6 +39,27 @@ describe('web-clipper skill', () => {
     await expect(access(resolve(skillDirectory, 'references/browser-access.md'))).resolves.toBeUndefined();
   });
 
+  it('documents the command-selection contract without an implicit global install', async () => {
+    const source = await readFile(resolve(skillDirectory, 'SKILL.md'), 'utf8');
+
+    expect(source).toContain('Use `webclip` when it is already installed and available on `PATH`');
+    expect(source).toContain(
+      'npx --yes --package=https://github.com/chillcharlie357/agent-web-clipper/releases/download/v0.1.0/agent-web-clipper-0.1.0.tgz webclip',
+    );
+    expect(source).toContain('When explicitly developing this source checkout after `npm run build`');
+    expect(source).toContain('Install globally only after the user explicitly requests or approves it');
+    expect(source).not.toContain('repeated use justifies it');
+    expect(source.indexOf('npx --yes --package=')).toBeLessThan(source.indexOf('npm install --global'));
+  });
+
+  it('keeps both README verification descriptions independent of a fixed test count', async () => {
+    const english = await readFile(resolve('README.md'), 'utf8');
+    const chinese = await readFile(resolve('README-CN.md'), 'utf8');
+
+    expect(english).not.toMatch(/\d+ behavior\/contract tests/);
+    expect(chinese).not.toMatch(/\d+ 项行为\/契约测试/);
+  });
+
   it('provides concise Codex UI metadata with an explicit skill invocation', async () => {
     const source = await readFile(resolve(skillDirectory, 'agents/openai.yaml'), 'utf8');
     const parsed = YAML.parse(source) as {

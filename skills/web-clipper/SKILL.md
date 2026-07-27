@@ -10,15 +10,23 @@ Convert a URL to clean Markdown through HTTP first, then escalate to a browser o
 ## Capture a page
 
 1. Confirm the target URL and output path. Preserve an existing file unless the user authorized replacement.
-2. Ensure `webclip` is installed. If it is missing, install the pinned release artifact after obtaining any approval required for package installation:
+2. Choose the least persistent command that fits the environment:
 
-   ```bash
-   npm install --global https://github.com/chillcharlie357/agent-web-clipper/releases/download/v0.1.0/agent-web-clipper-0.1.0.tgz
-   ```
+   - Use `webclip` when it is already installed and available on `PATH`.
+   - For normal one-off use when `webclip` is missing, run the pinned release with `npx` after obtaining any approval required for downloading and executing the package:
 
-   When working inside this source checkout after `npm run build`, use `node dist/cli.js` in place of `webclip`; do not install a second global copy merely for development.
+     ```bash
+     npx --yes --package=https://github.com/chillcharlie357/agent-web-clipper/releases/download/v0.1.0/agent-web-clipper-0.1.0.tgz webclip "<url>" --output "<path>.md"
+     ```
 
-3. Run automatic acquisition:
+   - When explicitly developing this source checkout after `npm run build`, use `node dist/cli.js` in place of `webclip`. Do not choose the source-checkout command merely because this skill was loaded from the repository.
+   - Install globally only after the user explicitly requests or approves it:
+
+     ```bash
+     npm install --global https://github.com/chillcharlie357/agent-web-clipper/releases/download/v0.1.0/agent-web-clipper-0.1.0.tgz
+     ```
+
+3. Run automatic acquisition. The remaining examples use `webclip`; prepend the pinned `npx --yes --package=...` form above when using the one-off release command:
 
    ```bash
    webclip "<url>" --output "<path>.md"
