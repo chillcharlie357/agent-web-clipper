@@ -23,3 +23,4 @@ These instructions apply to the entire repository.
   before packaging a release.
 - Create a new immutable tag and matching release assets for every release.
   Never move, reuse, or overwrite an existing tag or release.
+- Mark each newly published stable release as GitHub's `Latest` release.

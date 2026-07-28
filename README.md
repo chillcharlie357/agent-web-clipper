@@ -13,13 +13,13 @@ Node.js 20.19 or newer is required.
 Run the pinned release directly with `npx`, without a global install:
 
 ```bash
-npx --yes --package=https://github.com/chillcharlie357/agent-web-clipper/releases/download/v0.1.0/agent-web-clipper-0.1.0.tgz webclip "https://example.com/article" --output article.md
+npx --yes --package=https://github.com/chillcharlie357/agent-web-clipper/releases/download/v0.1.1/agent-web-clipper-0.1.1.tgz webclip "https://example.com/article" --output article.md
 ```
 
 Install the pinned GitHub release:
 
 ```bash
-npm install --global https://github.com/chillcharlie357/agent-web-clipper/releases/download/v0.1.0/agent-web-clipper-0.1.0.tgz
+npm install --global https://github.com/chillcharlie357/agent-web-clipper/releases/download/v0.1.1/agent-web-clipper-0.1.1.tgz
 ```
 
 Or install from source:
@@ -130,7 +130,7 @@ with `--cdp-url` as shown above.
 
 ## Install the agent skill
 
-Download [`web-clipper-skill-v0.1.0.zip`](https://github.com/chillcharlie357/agent-web-clipper/releases/download/v0.1.0/web-clipper-skill-v0.1.0.zip) and extract its `web-clipper` folder to `$CODEX_HOME/skills/web-clipper` (default: `~/.codex/skills/web-clipper`). The skill becomes available on the next Codex turn. It teaches an agent when to stay on HTTP, when to use a headed profile, how to attach an authorized browser session, and how to validate the resulting Markdown.
+Download [`web-clipper-skill-v0.1.1.zip`](https://github.com/chillcharlie357/agent-web-clipper/releases/download/v0.1.1/web-clipper-skill-v0.1.1.zip) and extract its `web-clipper` folder to `$CODEX_HOME/skills/web-clipper` (default: `~/.codex/skills/web-clipper`). The skill becomes available on the next Codex turn. It teaches an agent when to stay on HTTP, when to use a headed profile, how to attach an authorized browser session, and how to validate the resulting Markdown.
 
 The skill is also included at `skills/web-clipper` in the source repository and npm tarball.
 
