@@ -47,6 +47,20 @@ function nonNegativeInteger(value: string): number {
   return integer(value, 0, 'value');
 }
 
+const weChatArticleIdentityParameters = new Set(['__biz', 'mid', 'idx', 'sn', 'chksm']);
+
+function normalizePageUrl(url: URL): URL {
+  const isWeChatArticle = url.hostname === 'mp.weixin.qq.com'
+    && (url.pathname === '/s' || url.pathname === '/s/')
+    && ['__biz', 'mid', 'idx', 'sn'].every((parameter) => url.searchParams.has(parameter));
+  if (!isWeChatArticle) return url;
+
+  for (const parameter of [...url.searchParams.keys()]) {
+    if (!weChatArticleIdentityParameters.has(parameter)) url.searchParams.delete(parameter);
+  }
+  return url;
+}
+
 interface ParsedOptions {
   strategy: RequestedStrategy;
   output?: string;
@@ -72,7 +86,7 @@ function createProgram(io: CliIo): Command {
   return program
     .name('webclip')
     .description('Clip a web page to durable Markdown with automatic real-browser fallback')
-    .version('0.1.2')
+    .version('0.1.3')
     .argument('<url>', 'http(s) URL to clip')
     .addOption(new Option('--strategy <strategy>', 'acquisition strategy')
       .choices(['auto', 'http', 'browser'])
@@ -130,6 +144,7 @@ export async function run(
       io.stderr(`Error: only http(s) URLs can be clipped: ${pageUrl}\n`);
       return 2;
     }
+    url = normalizePageUrl(url);
 
     const result = await dependencies.clip(url.href, {
       strategy: parsed.strategy,
