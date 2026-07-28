@@ -1,6 +1,6 @@
 {
   "name": "agent-web-clipper",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Agent-friendly web clipper with HTTP and real-browser fallback",
   "type": "module",
   "bin": {

@@ -5,6 +5,10 @@ import YAML from 'yaml';
 import { describe, expect, it } from 'vitest';
 
 const skillDirectory = resolve('skills/web-clipper');
+const latestPackage =
+  'https://github.com/chillcharlie357/agent-web-clipper/releases/latest/download/agent-web-clipper-latest.tgz';
+const latestSkill =
+  'https://github.com/chillcharlie357/agent-web-clipper/releases/latest/download/web-clipper-skill-latest.zip';
 
 describe('web-clipper skill', () => {
   it('has valid trigger frontmatter and no generated placeholders', async () => {
@@ -41,43 +45,24 @@ describe('web-clipper skill', () => {
 
   it('documents the command-selection contract without an implicit global install', async () => {
     const source = await readFile(resolve(skillDirectory, 'SKILL.md'), 'utf8');
-    const manifest = JSON.parse(await readFile(resolve('package.json'), 'utf8')) as {
-      version: string;
-    };
-    const releasePackage = [
-      'https://github.com/chillcharlie357/agent-web-clipper/releases/download',
-      `v${manifest.version}/agent-web-clipper-${manifest.version}.tgz`,
-    ].join('/');
 
     expect(source).toContain('Use `webclip` when it is already installed and available on `PATH`');
-    expect(source).toContain(`npx --yes --package=${releasePackage} webclip`);
+    expect(source).toContain(`npx --yes --package=${latestPackage} webclip`);
     expect(source).toContain('When explicitly developing this source checkout after `npm run build`');
     expect(source).toContain('Install globally only after the user explicitly requests or approves it');
     expect(source).not.toContain('repeated use justifies it');
     expect(source.indexOf('npx --yes --package=')).toBeLessThan(source.indexOf('npm install --global'));
   });
 
-  it('keeps active documentation release links aligned with the package version', async () => {
-    const manifest = JSON.parse(await readFile(resolve('package.json'), 'utf8')) as {
-      version: string;
-    };
-    const releasePath = `releases/download/v${manifest.version}`;
-    const packageName = `agent-web-clipper-${manifest.version}.tgz`;
-    const skillName = `web-clipper-skill-v${manifest.version}.zip`;
-
+  it('uses version-independent Latest release links in active documentation', async () => {
     for (const path of ['README.md', 'README-CN.md', 'skills/web-clipper/SKILL.md']) {
       const source = await readFile(resolve(path), 'utf8');
-      const documentedVersions = Array.from(
-        source.matchAll(/releases\/download\/v(\d+\.\d+\.\d+)/g),
-        (match) => match[1],
-      );
-      expect(source).toContain(releasePath);
-      expect(source).toContain(packageName);
-      expect(new Set(documentedVersions)).toEqual(new Set([manifest.version]));
+      expect(source).toContain(latestPackage);
+      expect(source).not.toMatch(/releases\/download\/v\d+\.\d+\.\d+\//);
     }
 
     for (const path of ['README.md', 'README-CN.md']) {
-      expect(await readFile(resolve(path), 'utf8')).toContain(skillName);
+      expect(await readFile(resolve(path), 'utf8')).toContain(latestSkill);
     }
   });
 
