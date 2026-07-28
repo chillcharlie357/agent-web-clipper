@@ -72,7 +72,7 @@ function createProgram(io: CliIo): Command {
   return program
     .name('webclip')
     .description('Clip a web page to durable Markdown with automatic real-browser fallback')
-    .version('0.1.0')
+    .version('0.1.1')
     .argument('<url>', 'http(s) URL to clip')
     .addOption(new Option('--strategy <strategy>', 'acquisition strategy')
       .choices(['auto', 'http', 'browser'])
