@@ -103,6 +103,20 @@ describe('run', () => {
     expect(JSON.parse(stdout.join(''))).toMatchObject({ title: 'Example', strategy: 'http' });
   });
 
+  it('removes volatile share parameters from WeChat article URLs', async () => {
+    const { io } = captureIo();
+    const clip = vi.fn().mockResolvedValue(clipResult());
+
+    expect(await run([
+      'https://mp.weixin.qq.com/s?__biz=example%3D%3D&mid=123&idx=1&sn=abc&chksm=def&mpshare=1&sessionid=expired&exportkey=expired&pass_ticket=expired&wx_header=3',
+    ], io, { clip })).toBe(0);
+
+    expect(clip).toHaveBeenCalledWith(
+      'https://mp.weixin.qq.com/s?__biz=example%3D%3D&mid=123&idx=1&sn=abc&chksm=def',
+      expect.any(Object),
+    );
+  });
+
   it('writes an output file and keeps stdout empty', async () => {
     const directory = await mkdtemp(join(tmpdir(), 'webclip-cli-'));
     temporaryDirectories.push(directory);
