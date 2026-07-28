@@ -11,6 +11,7 @@ import {
 import { clipUrl } from './clip.js';
 import { renderResult, writeOutput } from './output.js';
 import type { ClipOptions, ClipResult, RequestedStrategy } from './types.js';
+import { normalizeUrl } from './url-normalization.js';
 
 export interface CliIo {
   stdout(value: string): void;
@@ -45,20 +46,6 @@ function positiveInteger(value: string): number {
 
 function nonNegativeInteger(value: string): number {
   return integer(value, 0, 'value');
-}
-
-const weChatArticleIdentityParameters = new Set(['__biz', 'mid', 'idx', 'sn', 'chksm']);
-
-function normalizePageUrl(url: URL): URL {
-  const isWeChatArticle = url.hostname === 'mp.weixin.qq.com'
-    && (url.pathname === '/s' || url.pathname === '/s/')
-    && ['__biz', 'mid', 'idx', 'sn'].every((parameter) => url.searchParams.has(parameter));
-  if (!isWeChatArticle) return url;
-
-  for (const parameter of [...url.searchParams.keys()]) {
-    if (!weChatArticleIdentityParameters.has(parameter)) url.searchParams.delete(parameter);
-  }
-  return url;
 }
 
 interface ParsedOptions {
@@ -144,7 +131,7 @@ export async function run(
       io.stderr(`Error: only http(s) URLs can be clipped: ${pageUrl}\n`);
       return 2;
     }
-    url = normalizePageUrl(url);
+    url = normalizeUrl(url);
 
     const result = await dependencies.clip(url.href, {
       strategy: parsed.strategy,
