@@ -10,16 +10,16 @@
 
 需要 Node.js 20.19 或更高版本。
 
-无需全局安装，可直接通过 `npx` 运行固定版本的 Release：
+无需全局安装，可直接通过 `npx` 运行最新稳定版 Release：
 
 ```bash
-npx --yes --package=https://github.com/chillcharlie357/agent-web-clipper/releases/download/v0.1.1/agent-web-clipper-0.1.1.tgz webclip "https://example.com/article" --output article.md
+npx --yes --package=https://github.com/chillcharlie357/agent-web-clipper/releases/latest/download/agent-web-clipper-latest.tgz webclip "https://example.com/article" --output article.md
 ```
 
-安装固定版本的 GitHub Release：
+安装最新稳定版 GitHub Release：
 
 ```bash
-npm install --global https://github.com/chillcharlie357/agent-web-clipper/releases/download/v0.1.1/agent-web-clipper-0.1.1.tgz
+npm install --global https://github.com/chillcharlie357/agent-web-clipper/releases/latest/download/agent-web-clipper-latest.tgz
 ```
 
 也可以从源码安装：
@@ -128,7 +128,7 @@ webclip "<wechat-url>" \
 
 ## 安装 Agent Skill
 
-下载 [`web-clipper-skill-v0.1.1.zip`](https://github.com/chillcharlie357/agent-web-clipper/releases/download/v0.1.1/web-clipper-skill-v0.1.1.zip)，然后将其中的 `web-clipper` 文件夹解压到 `$CODEX_HOME/skills/web-clipper`（默认路径：`~/.codex/skills/web-clipper`）。该 Skill 会在下一轮 Codex 对话中生效，并指导 Agent 判断何时继续使用 HTTP、何时切换到 headed profile、如何连接用户授权的浏览器会话，以及如何验证生成的 Markdown。
+下载 [`web-clipper-skill-latest.zip`](https://github.com/chillcharlie357/agent-web-clipper/releases/latest/download/web-clipper-skill-latest.zip)，然后将其中的 `web-clipper` 文件夹解压到 `$CODEX_HOME/skills/web-clipper`（默认路径：`~/.codex/skills/web-clipper`）。该 Skill 会在下一轮 Codex 对话中生效，并指导 Agent 判断何时继续使用 HTTP、何时切换到 headed profile、如何连接用户授权的浏览器会话，以及如何验证生成的 Markdown。
 
 源码仓库和 npm 压缩包的 `skills/web-clipper` 路径中也包含该 Skill。
 

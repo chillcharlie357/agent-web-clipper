@@ -24,3 +24,7 @@ These instructions apply to the entire repository.
 - Create a new immutable tag and matching release assets for every release.
   Never move, reuse, or overwrite an existing tag or release.
 - Mark each newly published stable release as GitHub's `Latest` release.
+- Attach `agent-web-clipper-latest.tgz` and `web-clipper-skill-latest.zip` aliases
+  to every stable release alongside its versioned assets. Active README and
+  skill instructions must use `/releases/latest/download/` URLs for these
+  aliases so future releases do not require documentation-only version edits.
